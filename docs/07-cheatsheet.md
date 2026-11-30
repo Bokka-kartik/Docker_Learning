@@ -44,3 +44,6 @@ docker system prune       # unused containers, networks, dangling images
 3. `docker exec -it <name> sh` - poke around inside.
 4. `docker network inspect <net>` - are both containers on the same network?
 5. Port clash? Something else already uses the host port.
+
+---
+[< Confusions and mistakes](06-confusions-and-mistakes.md)  |  [Index](README.md)

@@ -49,33 +49,42 @@ This repository demonstrates the key Docker idea that the build and runtime envi
 
 ## Learning Progress
 
-Read this first if you are coming back after a long time. Notes live in [`docs/`](docs/), so no need to dig through code.
+Full documentation: **[docs/README.md](docs/README.md)** (index, reading order, glossary). Notes live in [`docs/`](docs/), so no need to dig through code.
 
 | # | Topic | Status | Notes |
 |---|---|---|---|
-| 1 | Images, containers, Dockerfile | Done | this README |
+| 1 | Dockerfile -> image -> container | Done | [00-how-it-fits-together](docs/00-how-it-fits-together.md) |
 | 2 | Multi-stage build + Nginx | Done | [`Dockerfile.vercel`](Dockerfile.vercel) |
 | 3 | Port mapping (`-p host:container`) | Done | [01-networking](docs/01-networking.md) |
 | 4 | Networks (bridge, user-defined, DNS by name) | Done | [01-networking](docs/01-networking.md) |
-| 5 | Docker Compose | Done | [02-compose](docs/02-compose.md), [`compose.yaml`](compose.yaml) |
-| 6 | Docker Swarm | In progress | [03-swarm](docs/03-swarm.md) |
-| 7 | Volumes / persistence | Todo | [04-cheatsheet](docs/04-cheatsheet.md) |
-| 8 | Healthchecks, env vars, secrets | Todo | |
-| 9 | Image size and security (alpine, non-root, `.dockerignore`) | Todo | |
-| 10 | CI: build and push image (GitHub Actions) | Todo | |
-| 11 | Kubernetes intro | Todo | |
+| 5 | Docker Compose | Done | [03-compose](docs/03-compose.md), [`compose.yaml`](compose.yaml) |
+| 6 | Volumes / persistence | Done (concept) | [02-volumes](docs/02-volumes.md) |
+| 7 | `.dockerignore` + CI build | Done | [04-dockerignore-and-ci](docs/04-dockerignore-and-ci.md) |
+| 8 | Docker Swarm | In progress | [05-swarm](docs/05-swarm.md) |
+| 9 | Healthchecks, env vars, secrets | Todo | |
+| 10 | Image size and security (non-root, pinned tags) | Todo | |
+| 11 | Push image to a registry (GHCR) | Todo | [04-dockerignore-and-ci](docs/04-dockerignore-and-ci.md) |
+| 12 | Kubernetes intro | Todo | |
 
-Quick commands: [04-cheatsheet](docs/04-cheatsheet.md)
+Stuck? Read [06-confusions-and-mistakes](docs/06-confusions-and-mistakes.md) first (the `localhost` one, port mapping, vanished data).
+Quick commands: [07-cheatsheet](docs/07-cheatsheet.md)
 
 ## Project Structure
 
 ```text
 Docker_Learning/
+├── .github/workflows/docker.yml
+├── .dockerignore
 ├── docs/
+│   ├── README.md (index + glossary)
+│   ├── 00-how-it-fits-together.md
 │   ├── 01-networking.md
-│   ├── 02-compose.md
-│   ├── 03-swarm.md
-│   └── 04-cheatsheet.md
+│   ├── 02-volumes.md
+│   ├── 03-compose.md
+│   ├── 04-dockerignore-and-ci.md
+│   ├── 05-swarm.md
+│   ├── 06-confusions-and-mistakes.md
+│   └── 07-cheatsheet.md
 ├── src/
 │   ├── App.jsx
 │   ├── App.css
@@ -150,7 +159,7 @@ http://localhost:8080
 docker compose up --build
 ```
 
-Same result, one command. Details in [docs/02-compose.md](docs/02-compose.md).
+Same result, one command. Details in [docs/03-compose.md](docs/03-compose.md).
 
 The `-p 8080:80` flag maps:
 

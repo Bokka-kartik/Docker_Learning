@@ -44,7 +44,7 @@ Maps 1:1 to what I did manually:
 | `networks` | Which networks the service joins |
 | `depends_on` | Start order (not "ready" order, unless paired with `healthcheck`) |
 
-## Networking in Compose (ties to [01](01-networking.md))
+## Networking in Compose (ties to [01-networking](01-networking.md))
 
 Compose automatically creates **one user-defined bridge network per project**. Every service joins it and is reachable **by service name**.
 
@@ -77,4 +77,7 @@ docker compose down -v           # ...and delete named volumes too (data loss!)
 - `depends_on` only waits for the container to *start*, not for the app inside to be *ready*.
 - `down -v` deletes volumes. Don't run it on a database you care about.
 - Old syntax was `docker-compose` (hyphen, v1). Current is `docker compose` (space, v2).
-- Compose = **single host**. For many hosts, see [03-swarm.md](03-swarm.md).
+- Compose = **single host**. For many hosts, see [05-swarm.md](05-swarm.md).
+
+---
+[< Volumes](02-volumes.md)  |  [Index](README.md)  |  [.dockerignore and CI >](04-dockerignore-and-ci.md)

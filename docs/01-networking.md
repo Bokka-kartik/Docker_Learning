@@ -2,14 +2,14 @@
 
 **One-line idea:** containers are isolated by default. Networks decide who can talk to whom, and by what name.
 
-## The 3 drivers worth knowing
+## The 4 drivers worth knowing
 
 | Driver | What it does | Use when |
 |---|---|---|
 | `bridge` (default) | Private virtual LAN on your machine. Containers get internal IPs. | Single host, most things |
 | `host` | Container shares the host's network. No port mapping needed. | Max speed / debugging (Linux only) |
 | `none` | No network at all. | Fully isolated jobs |
-| `overlay` | Spans multiple hosts. | Swarm (see [03-swarm.md](03-swarm.md)) |
+| `overlay` | Spans multiple hosts. | Swarm (see [05-swarm.md](05-swarm.md)) |
 
 ## Default bridge vs user-defined bridge (the important bit)
 
@@ -48,3 +48,6 @@ docker network rm mynet
 - `localhost` **inside** a container means the container itself, not your laptop. Use the service name instead.
 - Name-based DNS only works on **user-defined** networks, not the default bridge.
 - Two containers on different networks cannot see each other until you attach both to a shared one.
+
+---
+[< How it fits together](00-how-it-fits-together.md)  |  [Index](README.md)  |  [Volumes >](02-volumes.md)
