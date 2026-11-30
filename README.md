@@ -47,10 +47,35 @@ This repository demonstrates the key Docker idea that the build and runtime envi
 - Stage 2: a lightweight Nginx image serves that final built output
 - Result: the final container does not need Node.js installed at runtime
 
+## Learning Progress
+
+Read this first if you are coming back after a long time. Notes live in [`docs/`](docs/), so no need to dig through code.
+
+| # | Topic | Status | Notes |
+|---|---|---|---|
+| 1 | Images, containers, Dockerfile | Done | this README |
+| 2 | Multi-stage build + Nginx | Done | [`Dockerfile.vercel`](Dockerfile.vercel) |
+| 3 | Port mapping (`-p host:container`) | Done | [01-networking](docs/01-networking.md) |
+| 4 | Networks (bridge, user-defined, DNS by name) | Done | [01-networking](docs/01-networking.md) |
+| 5 | Docker Compose | Done | [02-compose](docs/02-compose.md), [`compose.yaml`](compose.yaml) |
+| 6 | Docker Swarm | In progress | [03-swarm](docs/03-swarm.md) |
+| 7 | Volumes / persistence | Todo | [04-cheatsheet](docs/04-cheatsheet.md) |
+| 8 | Healthchecks, env vars, secrets | Todo | |
+| 9 | Image size and security (alpine, non-root, `.dockerignore`) | Todo | |
+| 10 | CI: build and push image (GitHub Actions) | Todo | |
+| 11 | Kubernetes intro | Todo | |
+
+Quick commands: [04-cheatsheet](docs/04-cheatsheet.md)
+
 ## Project Structure
 
 ```text
 Docker_Learning/
+├── docs/
+│   ├── 01-networking.md
+│   ├── 02-compose.md
+│   ├── 03-swarm.md
+│   └── 04-cheatsheet.md
 ├── src/
 │   ├── App.jsx
 │   ├── App.css
@@ -62,6 +87,7 @@ Docker_Learning/
 ├── package.json
 ├── package-lock.json
 ├── Dockerfile.vercel
+├── compose.yaml
 ├── vercel.json
 ├── README.md
 └── .gitignore
@@ -117,6 +143,14 @@ Then visit:
 ```text
 http://localhost:8080
 ```
+
+### Or with Compose
+
+```bash
+docker compose up --build
+```
+
+Same result, one command. Details in [docs/02-compose.md](docs/02-compose.md).
 
 The `-p 8080:80` flag maps:
 
