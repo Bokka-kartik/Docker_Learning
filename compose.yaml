@@ -1,0 +1,11 @@
+# Minimal Compose file for this repo. See docs/02-compose.md for how it works.
+# Run:  docker compose up --build      Stop:  docker compose down
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile.vercel
+    image: docker-learning
+    ports:
+      - "8080:80"   # host:container
+    restart: unless-stopped
